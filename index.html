@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#168b3d">
+  <title>SaveBite AI | ระบบจัดการร้านอาหาร</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="cookieBanner" class="cookie-banner hidden">
+    <div><strong>เราใช้คุกกี้ที่จำเป็น</strong><p>เว็บไซต์ตัวอย่างนี้ใช้ Local Storage เพื่อจดจำการตั้งค่าและข้อมูลสาธิตบนอุปกรณ์นี้</p></div>
+    <div class="cookie-actions"><button class="btn btn-light" id="cookieReject">ไม่ยินยอมคุกกี้เสริม</button><button class="btn btn-primary" id="cookieAccept">ยินยอม</button></div>
+  </div>
+
+  <main id="loginScreen" class="login-wrap">
+    <section class="login-card">
+      <img class="login-logo" src="logo.png" alt="SaveBite AI logo">
+      <p class="eyebrow">SMART RESTAURANT MANAGEMENT</p>
+      <h1>จัดการร้านง่ายขึ้น<br><span>ลดของเสีย เพิ่มกำไร</span></h1>
+      <p class="muted">เข้าสู่ระบบเพื่อเริ่มต้นใช้งาน SaveBite AI</p>
+      <form id="loginForm" class="stack">
+        <label>ชื่อผู้ใช้งาน<input id="userName" required placeholder="เช่น คุณสมชาย"></label>
+        <label>ชื่อร้าน / รหัสร้าน<input id="storeName" required placeholder="เช่น ร้านครัวสุขใจ"></label>
+        <label>ประเภทบัญชี<select id="userRole"><option value="owner">เจ้าของร้าน</option><option value="staff">พนักงาน</option></select></label>
+        <label>รหัสผ่านสำหรับสาธิต<input id="demoPassword" type="password" required placeholder="กรอกรหัสผ่านใดก็ได้"></label>
+        <button class="btn btn-primary btn-wide" type="submit">เข้าสู่ระบบ <span>→</span></button>
+      </form>
+      <p class="tiny">โหมดสาธิตสำหรับโครงงาน: ยังไม่มีการตรวจสอบรหัสผ่านจริง</p>
+    </section>
+    <div class="login-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="floating-card">🥗 <b>ลดอาหารเหลือทิ้ง</b></div><div class="floating-card second">📈 <b>วิเคราะห์กำไร</b></div></div>
+  </main>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><img src="logo.png" alt=""><div><b>SaveBite AI</b><small>Restaurant Insight</small></div></div>
+      <div class="store-chip"><span class="live-dot"></span><span id="sideStore">ร้านของฉัน</span></div>
+      <nav>
+        <button class="nav-link active" data-page="dashboard">⌂ <span>ภาพรวม</span></button>
+        <button class="nav-link" data-page="waste">♻ <span>จัดการอาหารเหลือ</span></button>
+        <button class="nav-link" data-page="menus">♨ <span>วิเคราะห์เมนู</span></button>
+        <button class="nav-link" data-page="forecast">◷ <span>คาดการณ์การผลิต</span></button>
+        <button class="nav-link" data-page="reports">▤ <span>รายงานยอดขาย</span></button>
+        <button class="nav-link" data-page="privacy">◇ <span>ความเป็นส่วนตัว</span></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="user-mini"><div class="avatar" id="userInitial">S</div><div><b id="sideUser">ผู้ใช้งาน</b><small id="sideRole">เจ้าของร้าน</small></div></div><button id="logoutBtn" class="logout">ออกจากระบบ ↗</button></div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <button id="menuToggle" class="icon-btn mobile-only" aria-label="เปิดเมนู">☰</button>
+        <div><p class="eyebrow">YOUR RESTAURANT, SMARTER</p><h2 id="pageTitle">ภาพรวมธุรกิจ</h2></div>
+        <div class="top-actions"><span class="today" id="todayText"></span><span class="status-pill"><i></i> โหมดสาธิต</span></div>
+      </header>
+
+      <div class="content">
+        <section class="page active" id="page-dashboard">
+          <div class="welcome-row"><div><h1>สวัสดี, <span id="welcomeName">คุณ</span> 👋</h1><p class="muted">มาดูภาพรวมร้านอาหารของคุณกัน</p></div><div class="date-pill">✦ SaveBite Dashboard</div></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon green">฿</div><p>ยอดขายวันนี้</p><h2 id="todaySales">฿0</h2><small class="positive">ข้อมูลจากรายการขาย</small></article>
+            <article class="stat-card"><div class="stat-icon yellow">♻</div><p>อาหารเหลือวันนี้</p><h2 id="todayWaste">0</h2><small>หน่วย / รายการที่บันทึก</small></article>
+            <article class="stat-card"><div class="stat-icon mint">↗</div><p>กำไรโดยประมาณ</p><h2 id="todayProfit">฿0</h2><small>ยอดขายหักต้นทุนเมนู</small></article>
+            <article class="stat-card"><div class="stat-icon peach">🍽</div><p>เมนูในระบบ</p><h2 id="menuCount">0</h2><small>รายการเมนูทั้งหมด</small></article>
+          </div>
+          <div class="grid-two">
+            <article class="panel"><div class="panel-head"><div><h3>ยอดขาย 7 วันล่าสุด</h3><p class="muted">ภาพรวมยอดขายรายวัน</p></div><span class="tag">Sales</span></div><div id="salesChart" class="bar-chart"></div></article>
+            <article class="panel"><div class="panel-head"><div><h3>เมนูที่ควรจับตา</h3><p class="muted">อ้างอิงกำไรต่อจาน</p></div><span class="tag tag-yellow">Insight</span></div><div id="topMenuList" class="insight-list"></div></article>
+          </div>
+          <div class="tip-banner"><div class="tip-icon">💡</div><div><b>SaveBite Tip</b><p>บันทึกจำนวนอาหารเหลือและยอดขายทุกวัน เพื่อให้การคาดการณ์แม่นยำขึ้น</p></div></div>
+        </section>
+
+        <section class="page" id="page-waste">
+          <div class="section-intro"><div><h1>จัดการอาหารเหลือทิ้ง</h1><p class="muted">บันทึกของเหลือเพื่อหาสาเหตุและลดต้นทุนในอนาคต</p></div></div>
+          <article class="panel form-panel"><h3>＋ บันทึกอาหารเหลือ</h3><form id="wasteForm" class="form-grid"><label>ชื่ออาหาร / วัตถุดิบ<input id="wasteItem" required placeholder="เช่น ข้าวสวย"></label><label>จำนวนที่เหลือ<input id="wasteQty" type="number" min="0.1" step="0.1" required placeholder="เช่น 2"></label><label>หน่วย<select id="wasteUnit"><option>กิโลกรัม</option><option>จาน</option><option>ชิ้น</option><option>ถาด</option></select></label><label>สาเหตุ<select id="wasteReason"><option>ผลิตเกินความต้องการ</option><option>วัตถุดิบหมดอายุ</option><option>ลูกค้ารับประทานไม่หมด</option><option>คุณภาพไม่ผ่าน</option><option>อื่น ๆ</option></select></label><button class="btn btn-primary" type="submit">บันทึกข้อมูล</button></form></article>
+          <article class="panel"><div class="panel-head"><h3>ประวัติอาหารเหลือ</h3><span class="tag" id="wasteTotal">0 รายการ</span></div><div class="table-wrap"><table><thead><tr><th>วันที่</th><th>รายการ</th><th>จำนวน</th><th>สาเหตุ</th></tr></thead><tbody id="wasteTable"></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="page-menus">
+          <div class="section-intro"><div><h1>วิเคราะห์กำไรเมนู</h1><p class="muted">เปรียบเทียบราคาขายกับต้นทุนต่อจาน</p></div></div>
+          <article class="panel form-panel"><h3>＋ เพิ่มเมนูอาหาร</h3><form id="menuForm" class="form-grid"><label>ชื่อเมนู<input id="menuName" required placeholder="เช่น ข้าวกะเพรา"></label><label>ราคาขาย (บาท)<input id="menuPrice" type="number" min="0" required></label><label>ต้นทุนต่อจาน (บาท)<input id="menuCost" type="number" min="0" required></label><button class="btn btn-primary" type="submit">เพิ่มเมนู</button></form></article>
+          <div class="grid-two"><article class="panel"><h3>🏆 กำไรสูงสุด</h3><div id="bestMenu" class="highlight-menu"></div></article><article class="panel"><h3>🔎 กำไรต่ำสุด</h3><div id="lowMenu" class="highlight-menu"></div></article></div>
+          <article class="panel"><h3>รายการเมนูทั้งหมด</h3><div class="table-wrap"><table><thead><tr><th>เมนู</th><th>ราคาขาย</th><th>ต้นทุน</th><th>กำไร/จาน</th><th>อัตรากำไร</th></tr></thead><tbody id="menuTable"></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="page-forecast">
+          <div class="section-intro"><div><h1>คาดการณ์ปริมาณการผลิต</h1><p class="muted">ใช้ค่าเฉลี่ยยอดขายย้อนหลัง 7 วันเป็นค่าประมาณเบื้องต้น</p></div></div>
+          <div class="tip-banner"><div class="tip-icon">🤖</div><div><b>AI Forecast (Prototype)</b><p>ตัวเลขนี้เป็นการคำนวณค่าเฉลี่ยจากข้อมูลตัวอย่าง ไม่ใช่โมเดล AI ที่ผ่านการฝึกจริง</p></div></div>
+          <article class="panel"><div class="panel-head"><h3>ปริมาณแนะนำสำหรับวันถัดไป</h3><button class="btn btn-light" id="refreshForecast">คำนวณใหม่ ↻</button></div><div id="forecastList" class="forecast-list"></div></article>
+        </section>
+
+        <section class="page" id="page-reports">
+          <div class="section-intro"><div><h1>รายงานยอดขาย</h1><p class="muted">สรุปยอดขายรายเดือนและรายปีจากข้อมูลที่บันทึก</p></div></div>
+          <div class="report-filters"><label>ปี<select id="reportYear"></select></label><label>เดือน<select id="reportMonth"><option value="all">ทั้งปี</option><option value="0">มกราคม</option><option value="1">กุมภาพันธ์</option><option value="2">มีนาคม</option><option value="3">เมษายน</option><option value="4">พฤษภาคม</option><option value="5">มิถุนายน</option><option value="6">กรกฎาคม</option><option value="7">สิงหาคม</option><option value="8">กันยายน</option><option value="9">ตุลาคม</option><option value="10">พฤศจิกายน</option><option value="11">ธันวาคม</option></select></label><button id="addSaleBtn" class="btn btn-primary">＋ บันทึกยอดขาย</button></div>
+          <div class="stats-grid report-stats"><article class="stat-card"><p>ยอดขายรวม</p><h2 id="reportSales">฿0</h2></article><article class="stat-card"><p>จำนวนรายการขาย</p><h2 id="reportCount">0</h2></article><article class="stat-card"><p>ค่าเฉลี่ยต่อรายการ</p><h2 id="reportAverage">฿0</h2></article></div>
+          <article class="panel"><h3>รายการยอดขาย</h3><div class="table-wrap"><table><thead><tr><th>วันที่</th><th>รายละเอียด</th><th>ยอดขาย</th></tr></thead><tbody id="salesTable"></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="page-privacy">
+          <div class="section-intro"><div><h1>ความเป็นส่วนตัวและ PDPA</h1><p class="muted">ต้นแบบหน้าจอสำหรับจัดการข้อมูลส่วนบุคคลและความยินยอม</p></div></div>
+          <div class="grid-two">
+            <article class="panel"><div class="privacy-icon">🛡️</div><h3>นโยบายความเป็นส่วนตัว</h3><p class="muted">ตัวอย่างนี้เก็บข้อมูลสาธิตไว้ใน Local Storage ของเบราว์เซอร์เครื่องนี้เท่านั้น ไม่มีการส่งไปยังเซิร์ฟเวอร์</p><button class="btn btn-light" id="showPolicy">อ่าน Privacy Policy</button></article>
+            <article class="panel"><div class="privacy-icon">🍪</div><h3>การตั้งค่าคุกกี้</h3><p class="muted">ปรับการตั้งค่าความยินยอมคุกกี้ของเว็บไซต์ตัวอย่าง</p><button class="btn btn-light" id="changeCookie">ตั้งค่าคุกกี้ใหม่</button></article>
+          </div>
+          <article class="panel"><h3>สิทธิของเจ้าของข้อมูล (Data Subject Rights)</h3><p class="muted">ในระบบจริง ผู้ใช้สามารถยื่นคำขอเข้าถึง แก้ไข หรือลบข้อมูลส่วนบุคคลได้</p><div class="rights-actions"><button class="btn btn-light" data-right="ขอเข้าถึงข้อมูล">ขอเข้าถึงข้อมูล</button><button class="btn btn-light" data-right="ขอแก้ไขข้อมูล">ขอแก้ไขข้อมูล</button><button class="btn btn-light" data-right="ขอลบข้อมูล">ขอลบข้อมูล</button></div><p id="rightsMessage" class="tiny"></p></article>
+          <article class="panel"><div class="panel-head"><h3>Consent Log</h3><span class="tag">บันทึกความยินยอม</span></div><div class="table-wrap"><table><thead><tr><th>วันและเวลา</th><th>รายการ</th><th>สถานะ</th></tr></thead><tbody id="consentTable"></tbody></table></div></article>
+          <p class="legal-note">หมายเหตุ: หน้านี้เป็นเพียงตัวอย่างเพื่อการศึกษา ไม่ใช่ระบบที่รับรองว่าปฏิบัติตาม PDPA ครบถ้วน การใช้งานจริงต้องมี Privacy Policy ที่ตรงกับการประมวลผลจริง ระบบยืนยันตัวตน การกำหนดสิทธิ์ การเข้ารหัส การจัดเก็บ Consent Log ฝั่งเซิร์ฟเวอร์ และกระบวนการตอบคำขอภายในกรอบเวลาตามกฎหมาย</p>
+        </section>
+      </div>
+      <footer>© 2026 SaveBite AI <span>Eat smart. Waste less. Grow more.</span></footer>
+    </section>
+  </div>
+
+  <dialog id="saleDialog" class="modal"><form id="saleForm" method="dialog"><div class="panel-head"><h3>บันทึกยอดขาย</h3><button type="button" class="close-btn" id="closeSale">×</button></div><label>รายละเอียด<input id="saleDetail" required placeholder="เช่น ยอดขายหน้าร้าน"></label><label>ยอดขาย (บาท)<input id="saleAmount" type="number" min="0" required></label><label>วันที่<input id="saleDate" type="date" required></label><button class="btn btn-primary btn-wide" type="submit">บันทึกรายการ</button></form></dialog>
+  <dialog id="policyDialog" class="modal"><div class="panel-head"><h3>Privacy Policy (ตัวอย่าง)</h3><button class="close-btn" id="closePolicy">×</button></div><p>เว็บไซต์ SaveBite AI รุ่นสาธิตใช้ข้อมูลชื่อผู้ใช้ ชื่อร้าน ข้อมูลเมนู ยอดขาย และอาหารเหลือเพื่อแสดงผลการทำงาน ข้อมูลถูกจัดเก็บใน Local Storage บนอุปกรณ์ที่เปิดเว็บไซต์ ผู้ใช้ควรหลีกเลี่ยงการกรอกข้อมูลจริงหรือข้อมูลอ่อนไหว</p><p>ผู้ใช้สามารถติดต่อผู้ดูแลระบบของโครงงานเพื่อสอบถาม ขอเข้าถึง ขอแก้ไข หรือขอลบข้อมูลได้ ในระบบจริงควรระบุผู้ควบคุมข้อมูล วัตถุประสงค์ ฐานกฎหมาย ระยะเวลาเก็บรักษา ผู้รับข้อมูล และช่องทางติดต่อให้ชัดเจน</p></dialog>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
